@@ -1,0 +1,6 @@
+---
+
+title: Docker Foundations
+description: Core concepts, architecture, installation, and operational fundamentals of Docker containers.
+----------------------------------------------------------------------------------------------------------
+

@@ -1,0 +1,39 @@
+Oracle GoldenGate
+
+Oracle GoldenGate Trail Files
+
+Oracle GoldenGate Microservices
+
+GoldenGate Distribution Path
+
+GoldenGate Receiver Server
+
+GoldenGate Replicat
+
+GoldenGate Troubleshooting
+
+GoldenGate Logdump
+
+GoldenGate Checkpoints
+
+GoldenGate Data Integrity
+
+GoldenGate Trail Corruption
+
+GoldenGate Storage Best Practices
+
+Oracle GoldenGate NFS
+
+GoldenGate Replication Issues
+
+GoldenGate Recovery
+
+Oracle Replication
+
+GoldenGate Architecture
+
+GoldenGate Monitoring
+
+GoldenGate Performance
+
+Oracle Database Replication
