@@ -1,0 +1,25 @@
+# pie — Quick Reference
+
+**Purpose:** Proportional distributions of values. Each label has a numeric value.
+
+## Commands and syntax
+
+- **Initialize** — `pie`: Pie chart.
+- **Show values** — `pie showData`: Displays values.
+- **Title** — `title Distribution`: Title.
+- **Category** — `"Oracle" : 40`: Slice with value.
+
+## Resource allocation
+
+```mermaid
+pie showData
+    title Resource distribution
+    "Oracle" : 45
+    "Docker" : 30
+    "Proxmox" : 15
+    "Other" : 10
+```
+
+## Notes
+
+Values must be nonnegative numbers. Mermaid computes proportions from their sum.

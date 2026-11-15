@@ -63,8 +63,14 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         {children}
       </a>
     ),
-    code: ({ children }) => (
-      <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-sm text-zinc-900">
+    code: ({ children, className, ...props }: ComponentPropsWithoutRef<"code">) => (
+      <code
+        className={mergeClassNames(
+          "rounded bg-zinc-100 px-1.5 py-0.5 text-sm text-zinc-900",
+          className,
+        )}
+        {...props}
+      >
         {children}
       </code>
     ),

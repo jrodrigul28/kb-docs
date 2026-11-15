@@ -1,0 +1,35 @@
+# gantt — Quick Reference
+
+**Purpose:** Project schedules, tasks, dependencies, and dates. Define sections and tasks; no manual boxes or arrows.
+
+## Commands and syntax
+
+- **Initialize** — `gantt`: Schedule.
+- **Title** — `title My project`: Title.
+- **Date** — `dateFormat YYYY-MM-DD`: Input date format.
+- **Axis** — `axisFormat %d/%m`: Display format.
+- **Section** — `section Design`: Task group.
+- **Task** — `Analysis :a1, 2026-11-16, 3d`: Task with ID, start date, and duration.
+- **Dependency** — `Development :a2, after a1, 5d`: Starts after a1 finishes.
+- **Milestone** — `Launch :milestone, after a2, 0d`: Marks a milestone.
+- **State** — `Testing :active, a3, after a2, 2d`: Active task.
+
+## Basic schedule
+
+```mermaid
+gantt
+    title Integration project
+    dateFormat YYYY-MM-DD
+    axisFormat %d/%m
+
+    section Design
+    Analyze requirements :a1, 2026-11-16, 3d
+    Design solution :a2, after a1, 4d
+
+    section Implementation
+    Develop :b1, after a2, 5d
+    Test :b2, after b1, 3d
+
+    section Delivery
+    Go live :milestone, after b2, 0d
+```

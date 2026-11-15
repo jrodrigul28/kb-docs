@@ -1,0 +1,31 @@
+# mindmap — Quick Reference
+
+**Purpose:** Hierarchical ideas. Indentation defines parent-child relationships; no explicit arrows.
+
+## Commands and syntax
+
+- **Initialize** — `mindmap`: Mind map.
+- **Root** — `root((Topic))`: Root node.
+- **Children** — `    Branch`: Child node through indentation.
+- **Grandchildren** — `        Subtopic`: Grandchild level.
+- **Shape** — `[Idea]`: Rectangular node.
+
+## Hierarchical ideas
+
+```mermaid
+mindmap
+  root((Infrastructure))
+    Compute
+      Proxmox
+      Docker
+    Storage
+      NAS01
+      NAS02
+    Security
+      VPN
+      Firewall
+```
+
+## Notes
+
+Indentation determines parent-child relationships. Change indentation levels carefully.

@@ -10,6 +10,10 @@ type HeaderLink = {
 const KB_DIR = path.join(process.cwd(), "src/app/kb");
 
 function toTitleCase(slug: string) {
+	if (slug === "markdown-mermaid") {
+		return "Markdown & Mermaid";
+	}
+
 	return slug
 		.split("-")
 		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))

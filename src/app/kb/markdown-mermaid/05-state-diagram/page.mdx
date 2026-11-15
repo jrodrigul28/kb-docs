@@ -1,0 +1,32 @@
+# stateDiagram-v2 — Quick Reference
+
+**Purpose:** States and transitions. Declare states first, then transitions.
+
+## Commands and syntax
+
+- **Initialize** — `stateDiagram-v2`: State diagram.
+- **State** — `state "Pending" as P`: State with alias.
+- **Start/end** — `[*]`: Initial or final state.
+- **Transition** — `A --> B`: State transition.
+- **Label** — `A --> B : Approve`: Event/condition.
+- **Composite** — `state X { ... }`: Group of states.
+- **Note** — `note right of A : Text`: Explanation.
+
+## Approval flow
+
+```mermaid
+stateDiagram-v2
+    %% 1. STATES
+    state "Pending" as P
+    state "Approved" as A
+    state "Rejected" as R
+    state "Completed" as C
+
+    %% 2. TRANSITIONS
+    [*] --> P
+    P --> A : Approve
+    P --> R : Reject
+    A --> C : Process
+    C --> [*]
+    R --> [*]
+```

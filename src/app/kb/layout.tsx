@@ -7,6 +7,13 @@ import TableOfContents from "./TableOfContents";
 const KB_DIR = path.join(process.cwd(), "src/app/kb");
 
 function toTitleCase(slug: string) {
+  if (slug === "markdown-mermaid") {
+    return "Markdown & Mermaid";
+  }
+  if (slug === "04-er-diagram") {
+    return "04 ER Diagram";
+  }
+
   return slug
     .split("-")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))

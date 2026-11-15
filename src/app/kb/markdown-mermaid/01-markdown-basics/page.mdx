@@ -1,0 +1,203 @@
+# Markdown — Basic Commands (Quick Guide)
+
+**Purpose:** quick reference for writing `.md` files. Each section includes the **command**, **syntax**, and **example**, followed by rendered output when useful.
+
+## 1. Headings
+**Command:** heading levels.
+
+**Syntax:** `#` through `######`.
+
+**Example:**
+
+```markdown
+# Main title
+## Section
+### Subsection
+```
+
+**Result:**
+
+# Main title
+## Section
+### Subsection
+
+## 2. Text formatting
+**Command:** emphasize text.
+
+**Syntax:** `**text**`, `*text*`, `~~text~~`, `` `code` ``.
+
+**Example:**
+
+```markdown
+**Bold** and *italic*, ~~strikethrough~~ and `code`.
+```
+
+**Result:** **Bold** and *italic*, ~~strikethrough~~ and `code`.
+
+## 3. Lists
+**Command:** ordered lists, unordered lists, and checklists.
+
+**Syntax:** `-`, `1.`, `- [ ]`, `- [x]`.
+
+**Example:**
+
+```markdown
+- Oracle
+- Docker
+  - Redis
+
+1. Install
+2. Configure
+
+- [x] Prepare
+- [ ] Verify
+```
+
+**Result:**
+- Oracle
+- Docker
+  - Redis
+
+1. Install
+2. Configure
+
+- [x] Prepare
+- [ ] Verify
+
+## 4. Links and images
+**Command:** create links and display images.
+
+**Syntax:** `[text](url)` and `![alt](path)`.
+
+**Example:**
+
+```markdown
+[Mermaid documentation](https://mermaid.js.org/)
+![Network diagram](./images/network.png)
+```
+
+**Rendered link:** [Mermaid documentation](https://mermaid.js.org/). The image appears if `./images/network.png` exists.
+
+## 5. Tables
+**Command:** table with column alignment.
+
+**Syntax:** `| column | column |` with the separator `|---|---|`.
+
+**Example:**
+
+```markdown
+| Server | IP |
+|:---|---:|
+| Docker | 192.168.0.126 |
+| NAS | 192.168.0.109 |
+```
+
+**Result:**
+
+<table>
+  <thead>
+    <tr>
+      <th>Server</th>
+      <th align="right">IP</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Docker</td>
+      <td align="right">192.168.0.126</td>
+    </tr>
+    <tr>
+      <td>NAS</td>
+      <td align="right">192.168.0.109</td>
+    </tr>
+  </tbody>
+</table>
+
+## 6. Code
+**Command:** inline or fenced code; optionally specify a language.
+
+**Syntax:** one backtick for inline code; triple backticks for a fenced block.
+
+**Example (literal Markdown text):**
+
+````markdown
+Run `systemctl status nginx`.
+
+```bash
+sudo systemctl status nginx
+```
+````
+
+**Result:** run `systemctl status nginx`.
+
+```bash
+sudo systemctl status nginx
+```
+
+## 7. Blockquotes and dividers
+**Command:** quote text or separate sections.
+
+**Syntax:** `>` and `---`.
+
+**Example:**
+
+```markdown
+> Important note.
+
+---
+```
+
+**Result:**
+> Important note.
+
+---
+
+## 8. GitHub alerts
+**Command:** special callouts (renderer-dependent).
+
+**Syntax:** `> [!NOTE]`, `> [!WARNING]`.
+
+**Example:**
+
+```markdown
+> [!NOTE]
+> Check the configuration.
+
+> [!WARNING]
+> Back up before making changes.
+```
+
+## 9. Comments and escaping
+**Command:** hidden comments or literal special characters.
+
+**Syntax:** `<!-- comment -->` and `\*` for a literal asterisk.
+
+**Example:**
+
+```markdown
+<!-- Maintenance note -->
+\*This is not italic\*
+```
+
+## 10. Mermaid inside Markdown
+**Command:** embed a Mermaid diagram.
+
+**Syntax:** fenced code block with the `mermaid` language identifier.
+
+**Example:**
+
+```mermaid
+flowchart TB
+    A([Start])
+    B[Process]
+    C([End])
+    A --> B
+    B --> C
+```
+
+## 11. Preview in VS Code
+- `Ctrl + Shift + V`: open Markdown preview.
+- `Ctrl + K`, then `V`: open preview to the side.
+- For Mermaid blocks, use a compatible renderer or extension.
+
+**Compatibility:** tables, task lists, and alerts depend on the Markdown dialect and renderer.

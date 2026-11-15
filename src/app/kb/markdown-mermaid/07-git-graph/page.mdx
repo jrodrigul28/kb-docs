@@ -1,0 +1,31 @@
+# gitGraph — Quick Reference
+
+**Purpose:** Branches, commits, and merges. Commands run in sequence; nodes are not declared separately.
+
+## Commands and syntax
+
+- **Initialize** — `gitGraph`: Git diagram.
+- **Commit** — `commit id: "Initial"`: New commit.
+- **Create branch** — `branch develop`: Creates a branch.
+- **Switch branch** — `checkout develop`: Selects a branch.
+- **Merge** — `merge develop`: Merges develop into current branch.
+- **Type** — `commit type: HIGHLIGHT`: Highlights a commit.
+- **Label** — `commit tag: "v1.0"`: Tags a commit.
+
+## Branches and merge
+
+```mermaid
+gitGraph
+    commit id: "Initial"
+    branch develop
+    checkout develop
+    commit id: "Feature A"
+    commit id: "Feature B"
+    checkout main
+    merge develop
+    commit id: "Release" tag: "v1.0"
+```
+
+## Notes
+
+The initial branch is normally `main` in Mermaid; check your renderer configuration if it uses a different name.

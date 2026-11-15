@@ -1,0 +1,53 @@
+# erDiagram — Quick Reference
+
+**Purpose:** Tables, attributes, keys, and relationships. Declare entities first, then relationships.
+
+## Commands and syntax
+
+- **Initialize** — `erDiagram`: Entity-relationship diagram.
+- **Direction** — `direction LR`: Left-to-right orientation.
+- **Entity** — `CUSTOMER { ... }`: Entity with attributes.
+- **PK column** — `int id PK`: Primary key.
+- **FK column** — `int customer_id FK`: Foreign key.
+- **Unique key** — `string email UK`: Unique constraint.
+- **Composite key** — `int id PK, FK`: Multiple key constraints.
+- **One-to-one** — `A ||--|| B : has`: Exactly one to one.
+- **Zero-to-one** — `A ||--o| B : has`: One to zero or one.
+- **One-to-many** — `A ||--o{ B : has`: One to zero or more.
+- **One-to-many mandatory** — `A ||--|{ B : has`: One to one or more.
+- **Many-to-many** — `A }o--o{ B : has`: Zero or more on both sides.
+- **Identifying** — `A ||--o{ B : has`: Solid relationship line.
+- **Non-identifying** — `A ||..o{ B : has`: Dashed relationship line.
+- **Alias** — `A["Display name"]`: Visible alternate name.
+- **Comment** — `string name "Description"`: Attribute description.
+
+## Entities first, relationships second
+
+```mermaid
+erDiagram
+    direction LR
+    %% 1. ENTITIES
+    CUSTOMER {
+        int customer_id PK
+        string name
+        string email UK
+    }
+    ORDERS {
+        int order_id PK
+        int customer_id FK
+        date order_date
+    }
+    ORDER_LINE {
+        int line_id PK
+        int order_id FK
+        string product
+    }
+
+    %% 2. RELATIONSHIPS
+    CUSTOMER ||--o{ ORDERS : places
+    ORDERS ||--|{ ORDER_LINE : contains
+```
+
+## Notes
+
+Cardinality: `||` exactly one; `o|` zero or one; `|{` one or many; `o{` zero or many. Data types are descriptive labels; Mermaid does not create SQL tables.

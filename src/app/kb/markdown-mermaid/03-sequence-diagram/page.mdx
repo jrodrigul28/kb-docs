@@ -1,0 +1,69 @@
+# sequenceDiagram — Quick Reference
+
+**Purpose:** Messages and interactions between people or systems. Declare participants first, then messages.
+
+## Commands and syntax
+
+- **Declare** — `participant API as Backend`: Participant with alias.
+- **Actor** — `actor U as User`: Human actor.
+- **Arrow** — `A->>B: Request`: Message.
+- **Response** — `B-->>A: OK`: Dashed response.
+- **Activate** — `activate B`: Start activity.
+- **Deactivate** — `deactivate B`: End activity.
+- **Number messages** — `autonumber`: Numbers messages.
+- **Note** — `Note over A,B: Text`: Annotation.
+- **Alternative** — `alt condition ... else ... end`: Conditional branch.
+- **Loop** — `loop each attempt ... end`: Repeat.
+- **Optional** — `opt condition ... end`: Optional block.
+
+## Request and response
+
+```mermaid
+sequenceDiagram
+    %% 1. PARTICIPANTS
+    autonumber
+    actor U as User
+    participant API as API
+    participant DB as Oracle DB
+
+    %% 2. MESSAGES
+    U->>API: Request data
+    activate API
+    API->>DB: SELECT
+    DB-->>API: Results
+    API-->>U: HTTP 200
+    deactivate API
+```
+
+## Conditions
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant S as System
+
+    U->>S: Sign in
+    alt Valid credentials
+        S-->>U: Access granted
+    else Invalid credentials
+        S-->>U: Access denied
+    end
+```
+
+## Sequence configuration
+
+Set `mirrorActors` to `false` in the diagram frontmatter to hide the repeated actor labels at the bottom of the diagram.
+
+```mermaid
+---
+config:
+  sequence:
+    mirrorActors: false
+---
+sequenceDiagram
+    actor U as User
+    participant S as System
+
+    U->>S: Sign in
+    S-->>U: Access granted
+```

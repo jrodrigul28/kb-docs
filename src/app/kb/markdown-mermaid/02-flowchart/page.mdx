@@ -1,0 +1,65 @@
+# flowchart TB — Quick Reference
+
+**Purpose:** Process and decision diagrams. Convention: declare nodes first, then connections.
+
+## Commands and syntax
+
+- **`flowchart TB`** — `flowchart TB`: Top to bottom.
+- **`flowchart LR`** — `flowchart LR`: Left to right.
+- **Rectangle** — `A[Process]`: Process.
+- **Stadium** — `A([Start])`: Start / end.
+- **Diamond** — `A{OK?}`: Decision.
+- **Cylinder** — `A[(Database)]`: Database.
+- **Subprocess** — `A[[Routine]]`: Predefined process.
+- **Arrow** — `A --> B`: Directed link.
+- **Dotted** — `A -.-> B`: Dotted link.
+- **Labeled link** — `A -->|Yes| B`: Link label.
+- **No arrow** — `A --- B`: Plain line.
+- **Thick** — `A ==> B`: Thick arrow.
+- **Group** — `subgraph NAME ... end`: Group nodes.
+- **Class** — `classDef ok fill:#...`: Reusable style.
+
+## Vertical process: nodes first, connections second
+
+```mermaid
+flowchart TB
+    %% 1. NODES
+    A([Start])
+    B[Receive request]
+    C{Valid data?}
+    D[Process]
+    E[Correct]
+    F([End])
+
+    %% 2. CONNECTIONS
+    A --> B
+    B --> C
+    C -->|YES| D
+    C -->|NO| E
+    E -.-> B
+    D --> F
+```
+
+## Subprocesses and styles
+
+```mermaid
+flowchart LR
+    %% NODES
+    A([Start])
+    B[[Validate user]]
+    C[(Oracle DB)]
+    D([End])
+
+    %% CONNECTIONS
+    A --> B
+    B --> C
+    C --> D
+
+    %% STYLES
+    classDef data fill:#E0F2FE,stroke:#0284C7,color:#111827
+    class C data
+```
+
+## Notes
+
+Arrow exit points on diamonds are assigned automatically; `TB` and `LR` influence layout but do not force specific connection ports.
